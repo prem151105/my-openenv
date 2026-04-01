@@ -1,0 +1,39 @@
+name: sql-query-optimizer
+version: "1.0.0"
+description: >
+  An environment where an AI agent rewrites slow, inefficient SQL queries into
+  optimized versions. The agent receives a schema, a slow query, and query
+  execution stats, then proposes a rewritten query. A programmatic grader
+  measures correctness (same result set), performance gain (estimated cost
+  reduction), and style (no anti-patterns). Models real-world DBA / query
+  optimization work.
+author: OpenEnv SQL Optimizer Team
+tags:
+  - sql
+  - database
+  - code-optimization
+  - real-world
+  - engineering
+tasks:
+  - id: simple_select_optimization
+    difficulty: easy
+    description: Optimize a simple SELECT with a missing index hint and SELECT *
+  - id: join_optimization
+    difficulty: medium
+    description: Optimize a multi-table JOIN with a correlated subquery anti-pattern
+  - id: aggregation_optimization
+    difficulty: hard
+    description: Optimize a complex aggregation pipeline with window functions and CTEs
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+observation_space:
+  schema: string (DDL)
+  slow_query: string (SQL)
+  execution_stats: object
+  history: array
+action_space:
+  optimized_query: string (SQL)
+  explanation: string
+reward_range: [0.0, 1.0]

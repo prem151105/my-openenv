@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-query-optimizer"
+version = "1.0.0"
+description = "SQL Query Optimizer OpenEnv Environment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "sqlglot",
+    "openenv-core>=0.2.0"
+]
+
+[project.scripts]
+server = "server.app:main"
